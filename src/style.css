@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #172554;
+  --color-secondary: #0d9488;
+  --color-finance-green: #10b981;
+  --color-finance-blue: #2563eb;
+  --color-finance-dark: #0f172a;
+  --color-finance-light: #f8fafc;
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom CSS for premium styling & animation effects */
+@layer base {
+  body {
+    background-color: var(--color-finance-light);
+    color: var(--color-finance-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Glassmorphism card utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Dark mode-esque subtle gradient header backgrounds */
+.hero-gradient {
+  background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.04) 0%, transparent 50%),
+              radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+}
+
+/* Active transitions for quiz steps */
+.quiz-step {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.quiz-step.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+
+/* Smooth Accordion transition classes */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-item.active .accordion-content {
+  max-height: 300px;
+}
+
+.accordion-icon {
+  transition: transform 0.3s ease;
+}
+
+.accordion-item.active .accordion-icon {
+  transform: rotate(180deg);
+}
+
+/* Custom radio option transitions */
+.quiz-option {
+  border: 2px solid #e2e8f0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quiz-option:hover {
+  border-color: var(--color-finance-blue);
+  background-color: rgba(37, 99, 235, 0.02);
+}
+
+.quiz-option.selected {
+  border-color: var(--color-finance-blue);
+  background-color: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.quiz-option.selected .check-circle {
+  border-color: var(--color-finance-blue);
+  background-color: var(--color-finance-blue);
+}
+
+/* Step loading dots animation */
+.dot-typing {
+  position: relative;
+  left: -9999px;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: var(--color-finance-blue);
+  color: var(--color-finance-blue);
+  box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  animation: dot-typing 1.5s infinite linear;
+}
+
+@keyframes dot-typing {
+  0% {
+    box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  }
+  16.667% {
+    box-shadow: 9984px -10px 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  }
+  33.333% {
+    box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  }
+  50% {
+    box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px -10px 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  }
+  66.667% {
+    box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  }
+  83.333% {
+    box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px -10px 0 0 var(--color-finance-blue);
+  }
+  100% {
+    box-shadow: 9984px 0 0 0 var(--color-finance-blue), 9999px 0 0 0 var(--color-finance-blue), 10014px 0 0 0 var(--color-finance-blue);
+  }
+}
+
+/* CTA Pulse and Selection flash animations */
+@keyframes cta-pulse {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3), 0 8px 10px -6px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 20px 30px -5px rgba(16, 185, 129, 0.5), 0 12px 18px -6px rgba(16, 185, 129, 0.5);
+    transform: scale(1.015);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-pulse 2.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease-in-out;
+}
+
+.animate-cta-pulse:hover {
+  animation: none;
+  transform: scale(1.03);
+}
+
+/* Option select flash transition */
+.quiz-option.flash-select {
+  border-color: var(--color-finance-green);
+  background-color: rgba(16, 185, 129, 0.05);
+  transform: scale(0.98);
+}
+
